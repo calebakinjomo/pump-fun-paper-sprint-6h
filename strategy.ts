@@ -52,7 +52,9 @@ export interface Params {
   probeMinBuyers: number;
   probeMinNetSol: number;
   probeMinMom: number;
-  /** SOL per probe position. */
+  /** SOL per probe position. Kept at the 0.01 minimum: probes exist to clear the
+   * 20-mint guardrail, not to make money — on the dev window 0.01 SOL probes with
+   * maxProbes 2 hold the same 119-coin coverage as 0.015/3 at lower drag. */
   probeSol: number;
   /** Most probe positions open at once. */
   maxProbes: number;
@@ -87,8 +89,8 @@ export const DEFAULT_PARAMS: Params = {
   probeMinBuyers: 2,
   probeMinNetSol: 0,
   probeMinMom: 1.001,
-  probeSol: 0.015,
-  maxProbes: 3,
+  probeSol: 0.01,
+  maxProbes: 2,
   probeMaxHold: 120,
   minBuySol: 0.01,
   buySlipBps: 10_000,
