@@ -23,9 +23,11 @@ since creation:
 - **Main tier** — 0.05 SOL into a coin with ≥20 trades from ≥5 distinct wallets,
   non-negative net inflow, and a price not falling over the last 5 slots. Coins with
   ≥30 trades get 0.2 SOL: the biggest launches are where the runners live.
-- **Probe tier** — 0.015 SOL into looser-filter coins (≥8 trades, ≥2 buyers, same
+- **Probe tier** — 0.01 SOL into looser-filter coins (≥8 trades, ≥2 buyers, same
   momentum test, judged on the frozen age-10 snapshot up to age 30), so the run still
-  clears the 20-distinct-mints guardrail on a quiet window. Probes never take the last
+  clears the 20-distinct-mints guardrail on a quiet window. Probes are sized at the
+  0.01 SOL minimum and capped at 2 open at once: they exist for coverage, not profit.
+  Probes never take the last
   free position slot, and they exit after 120 slots.
 
 Exits for both tiers: a 15% stop-loss against cost, a 30% trailing stop once the
@@ -34,8 +36,13 @@ no shorting. The bot is fully deterministic: no clock, no randomness, no I/O.
 
 ## Results (kit dev window, `grade-local --driver process`)
 
-- **Net PnL: +0.130 SOL** on the full 24h dev window (10 SOL paper capital)
-- 119 round trips over 119 coins, 19.3% win rate, max drawdown 0.048 SOL
+- **Net PnL: +0.138 SOL** on the full 24h dev window (10 SOL paper capital)
+- 119 round trips over 119 coins, 19.3% win rate, max drawdown 0.046 SOL
+- Reviser change (v2.1): probes cut to 0.01 SOL / max 2 open (was 0.015 / 3) —
+  same 119-coin coverage, lower probe drag, and the 2x-fee stress test stays
+  positive (+0.003 SOL vs −0.014 before). Tighter exits were tested and rejected:
+  trail 0.2 → +0.026 SOL, stop-loss 0.10 → −0.088 SOL, big-stake threshold 25
+  trades → −0.140 SOL — the loose exits and the 30-trade big-stake bar are load-bearing.
 - Guardrails met (119 coins hold a round trip ≥ 0.01 SOL, drawdown ok)
 - Two executions reproduced byte for byte (deterministic action logs)
 
